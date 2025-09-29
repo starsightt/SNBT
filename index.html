@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Countdown TKA & SNBT</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url('UGM.jpg') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      display: flex;
+      gap: 40px;
+    }
+
+    .card {
+      border-radius: 25px;
+      padding: 60px;
+      width: 380px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .card h2 {
+      margin-bottom: 25px;
+      font-size: 28px;
+    }
+
+    .countdown {
+      font-size: 36px;
+      margin: 20px 0;
+    }
+
+    .date {
+      font-size: 20px;
+    }
+
+    /* Warna khusus */
+    .tka {
+      background: rgba(59, 130, 246, 0.9); /* biru pastel */
+    }
+
+    .snbt {
+      background: rgba(16, 185, 129, 0.9); /* hijau pastel */
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Card TKA -->
+    <div class="card tka">
+      <h2>Pelaksanaan TKA</h2>
+      <div id="countdownTKA" class="countdown"></div>
+      <div class="date">01-11-2025</div>
+    </div>
+
+    <!-- Card SNBT -->
+    <div class="card snbt">
+      <h2>Pelaksanaan SNBT</h2>
+      <div id="countdownSNBT" class="countdown"></div>
+      <div class="date">24-04-2026</div>
+    </div>
+  </div>
+
+  <script>
+    // Atur tanggal TKA & SNBT
+    const tkaDate = new Date("2025-11-01T00:00:00").getTime();
+    const snbtDate = new Date("2026-04-24T00:00:00").getTime();
+
+    function updateCountdown(id, targetDate) {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance < 0) {
+        document.getElementById(id).innerHTML = "Sudah lewat!";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      document.getElementById(id).innerHTML = days + " Hari Lagi";
+    }
+
+    setInterval(() => {
+      updateCountdown("countdownTKA", tkaDate);
+      updateCountdown("countdownSNBT", snbtDate);
+    }, 1000);
+  </script>
+</body>
+</html>
